@@ -8,37 +8,35 @@ skills:
   - Altium PCB Layout 
   - Analog Filter Design 
 
-main-image: /Website_Telemnode2.png
+main-image: /Website_Telemnode8.png
 --- 
 
 --- 
 
 ### TelemNode Images
-{% include image-gallery.html images="Website_Telemnode1.png" height="500" %}
+{% include image-gallery.html images="Website_Telemnode9.png" height="500" %}
 This is the 2D view of the TelemNode PCB
 --- 
-{% include image-gallery.html images="Website_Telemnode2.png" height="500" %}
+{% include image-gallery.html images="Website_Telemnode8.png" height="500" %}
 This is the top view of the TelemNode PCB
 ---
-{% include image-gallery.html images="Website_Telemnode3.png" height="500" %}
+{% include image-gallery.html images="Website_Telemnode10.png" height="500" %}
 This is the bottom view of the TelemNode PCB 
 ---
 
 ## Anti Aliasing Filter Description 
-
 When data is received from the sensors, the data signals pass through a series of hardware RC filters as well as a digital IIR filter in the STM32 microcontroller, which act as anti aliasing filters. Because frequencies higher than the filter's Nyquist frequency will fold back into our data and corrupt it, I created these filters to prevent signal aliasing. The hardware low pass RC filters attenuate frequencies above the cutoff frequency and the Nyquist, while the IIR filter handles frequencies that aren't fully attenuated by the RC filter. 
 ---
 
 ## Analog Filter Design Choices 
-
 The cutoff frequency of the hardware low pass RC anti aliasing filters were set to 2 - 5 times that of the signal's bandwidth frequency, in order to prevent signals at the signal bandwidth frequency from being attenuated. The Nyquist frequency was set based on the sampling frequency of the microcontroller ADC, where the microcontroller ADC was set high in the kHz range to allow for oversampling. By doing this, the window for signal rolloff by the anti aliasing filter was made extremely large, allowing for strong attenuation in the window, as well as providing a large window for filtering from the IIR filter. 
 ---
 
-{% include image-gallery.html images="Telemnode11.jpg" height="500" %}
+{% include image-gallery.html images="Website_Telemnode11.png" height="500" %}
 This is an example of what the RC anti aliasing filters look like, using the anti aliasing filters for the shock angle sensors as the example. 
 ---
 
-{% include image-gallery.html images="Telemnode14.jpg" height="500" %}
+{% include image-gallery.html images="Website_Telemnode14.png" height="500" %}
 Bode plot showcasing a hypothetical low pass anti aliasing filter that has a cutoff frequency of 10 Hz and a Nyquist frequency of 500 Hz.
 - Frequencies within the passband pass through without any or little attenuation.
 - Frequencies within the blue region are attenuated partially before being filtered by the digital filter.
@@ -50,13 +48,15 @@ In Hall Effect sensors, the device switches rapidly switches on and off as magne
 
 {% include image-gallery.html images="SquareWaveHarmonics.jpg" height="500" %}
 This is a picture of how odd harmonics form square waves, with frequencies up to the third harmonic are needed to maintain the overall shape fo the wave. As a result of this, I chose to use the third harmonic as the cutoff frequency of the filter, to maintain the shape of the square wave. By doing this, I was able to maintain signal integrity for the square waves from the Hall Effect sensors. 
-
 ---
 
 ## CAN Communication
 Because the purpose of the TelemNode PCB is to collect data from various sensors throughout the car such as strain gauges and wheel speed sensors, the TelemNode transmits and receives messages via the CAN bus, which is the protocol all sensors and microcontrollers on the car use to communicate with each other. When dealing with routing the CAN Bus, I had to add a CAN transciever to convert the differentially routed CAN signals from the CAN bus external to the PCB from the rest of the car into digital values routed into the MCU to be processed. 
 
 Signals coming out of the hardware RC filters into the ADC get filtered by a digital IIR filter before being decimated to transmit at lower frequencies in order to not overload the CAN bus. 
+
+{% include image-gallery.html images="Website_Telemnode15.png" height="500" %}
+Image of the CAN transciever on the PCB in 2d view 
 ---
 
 # PCB Design Strategies 
