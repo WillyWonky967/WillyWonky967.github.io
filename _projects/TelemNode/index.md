@@ -24,21 +24,39 @@ This is the top view of the TelemNode PCB
 This is the bottom view of the TelemNode PCB 
 ---
 
-## Analog Filter Design (Anti Aliasing Filters)
-When data is received from sensors which sample and collect data at specific frequencies, a problem that often occurs is aliasing, which occurs when the data is undersampled. Aliasing is a problem for the team's live telemetry tracking, because aliasing results in high frequencies above the Nyquist frequency masquerading as normal low frequencies, resulting in distorted data. The Nyquist frequency was obtained by dividing 1 by the response time multiplied by the percentage of the total signal received in the response time window, and I used a low pass RC filter to obtain the Nyquist frequency. However, there were still multiple considerations I had to make when designing my filters. 
+## Anti Aliasing Filter Description 
 
+When data is received from the sensors, the data signals pass through a series of hardware RC filters as well as a digital IIR filter in the STM32 microcontroller, which act as anti aliasing filters. Because frequencies higher than the filter's Nyquist frequency will fold back into our data and corrupt it, I created these filters to prevent signal aliasing. The hardware low pass RC filters attenuate frequencies above the cutoff frequency and the Nyquist, while the IIR filter handles frequencies that aren't fully attenuated by the RC filter. 
 ---
+
+## Analog Filter Design Choices 
+
+The cutoff frequency of the hardware low pass RC anti aliasing filters were set to 2 - 5 times that of the signal's bandwidth frequency, in order to prevent signals at the signal bandwidth frequency from being attenuated. The Nyquist frequency was set based on the sampling frequency of the microcontroller ADC, where the microcontroller ADC was set high in the kHz range to allow for oversampling. By doing this, the window for signal rolloff by the anti aliasing filter was made extremely large, allowing for strong attenuation in the window, as well as providing a large window for filtering from the IIR filter. 
+---
+
+{% include image-gallery.html images="Telemnode11.jpg" height="500" %}
+This is an example of what the RC anti aliasing filters look like, using the anti aliasing filters for the shock angle sensors as the example. 
+---
+
+{% include image-gallery.html images="Telemnode14.jpg" height="500" %}
+Bode plot showcasing a hypothetical low pass anti aliasing filter that has a cutoff frequency of 10 Hz and a Nyquist frequency of 500 Hz.
+- Frequencies within the passband pass through without any or little attenuation.
+- Frequencies within the blue region are attenuated partially before being filtered by the digital filter.
+- Frequencies within the red region are fully attenuated and crushed by the filter, which fully blocks very high frequencies from entering the ADC and corrupting data with aliased values. 
 
 ## Square Wave Filter Design 
 In Hall Effect sensors, the device switches rapidly switches on and off as magnetic poles move past the sensor, which produces a kind of square wave. However, the Nyquist frequency found using the methods above is not suitable for these square waves, as the cutoff frequency fitlers out all frequencies above the first harmonic of a sinusoidal wave. This is detrimental to the signal integrity of square waves produced by Hall Effect sensors, because square waves are composed of multiple odd numbered harmonics, which are odd multiples of the fundamental frequency. By getting rid of the odd harmonics which shape the square wave, the shape of the square wave ends up becoming distorted. 
 ---
+
 {% include image-gallery.html images="SquareWaveHarmonics.jpg" height="500" %}
 This is a picture of how odd harmonics form square waves, with frequencies up to the third harmonic are needed to maintain the overall shape fo the wave. As a result of this, I chose to use the third harmonic as the cutoff frequency of the filter, to maintain the shape of the square wave. By doing this, I was able to maintain signal integrity for the square waves from the Hall Effect sensors. 
 
 ---
 
 ## CAN Communication
-Because the purpose of the TelemNode PCB is to collect data from various sensors throughout the car such as strain gauges and wheel speed sensors, the TelemNode transmits and receives messages via the CAN bus, which is the protocol all sensors and microcontrollers on the car use to communicate with each other. When dealing with routing the CAN Bus, I had to add a CAN transciever to convert the differentially routed CAN signals from the CAN bus external to the PCB from the rest of the car into digital values routed into the MCU to be processed.  
+Because the purpose of the TelemNode PCB is to collect data from various sensors throughout the car such as strain gauges and wheel speed sensors, the TelemNode transmits and receives messages via the CAN bus, which is the protocol all sensors and microcontrollers on the car use to communicate with each other. When dealing with routing the CAN Bus, I had to add a CAN transciever to convert the differentially routed CAN signals from the CAN bus external to the PCB from the rest of the car into digital values routed into the MCU to be processed. 
+
+Signals coming out of the hardware RC filters into the ADC get filtered by a digital IIR filter before being decimated to transmit at lower frequencies in order to not overload the CAN bus. 
 ---
 
 # PCB Design Strategies 
@@ -54,8 +72,11 @@ This is the circuit topology of the parent strain gauge amplifier circuit
 ## Rooms
 When it came to laying out the PCB, I used a room in order to capture the layout of the strain gauge amplifier circuit configuration, and I copied the layout throughout the PCB, in order to save time on routing by replicating the same circuit that was constantly repeated. 
 ---
-{% include image-gallery.html images="Website_Telemnode5.png" height="500" %}
+{% include image-gallery.html images="Website_Telemnode12.png" height="500" %}
 This is an image of all the duplicates of the strain gauge amplifier room laid out on the PCB in 3D view, where every clone of the room has the same identical layout. 
 ---
-{% include image-gallery.html images="Website_Telemnode7.png" height="500" %}
+{% include image-gallery.html images="Website_telemnode13.png" height="500" %}
 This is an image of all the dupplicates of the strain gauge amplifier room laid out on the PCB in 2D view. 
+
+## Analog and Digital Separation 
+The digital and analog traces and electronics on the board were placed on opposite sides of the board, in order to prevent crosstalk between power lines and vital digital lines as possible. 
