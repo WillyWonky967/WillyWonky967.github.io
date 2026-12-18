@@ -17,9 +17,11 @@ main-image: /Website_Telemnode8.png
 {% include image-gallery.html images="Website_Telemnode9.png" height="500" %}
 This is the 2D view of the TelemNode PCB
 --- 
+
 {% include image-gallery.html images="Website_Telemnode8.png" height="500" %}
 This is the top view of the TelemNode PCB
 ---
+
 {% include image-gallery.html images="Website_Telemnode10.png" height="500" %}
 This is the bottom view of the TelemNode PCB 
 ---
