@@ -12,18 +12,26 @@ skills:
 main-image: /Website_CoolingRig1.png
 --- 
 
+---
+
 ## Cooling Testing Rig Images 
 {% include image-gallery.html images="Website_CoolingRig1.png" height="500" %}
 This is the overall image of what the cooling loop looks like, with the its fans, pumps, heater, water collection system, sensors, tubing, and electronics. 
+
 --- 
+
 {% include image-gallery.html images="Website_CoolingRig2.png" height="500" %}
 A closer up look at some of the electronics, notably the arduino and the attached SD card reader meant for data collection and a breadboard for the electronic circuits for the temperature and pressure sensors. 
+
 --- 
 
 ## Cooling Testing Rig Arduino Configuration 
 In order for the arduino to save data, I not only had to write firmware to program the arduino to save data to an SD card via SPI and an external SD card reader, but I also had to configure the circuit and format the SD card correctly. 
+
 ---
+
 When configuring the SD card, I had to use an external SD card formatter to reformat it to Fat32, because the SD card was 32GB, and the SD card reader wasn't able to read or write data to the SD card in its original format. 
+
 --- 
 
 ## Cooling Testing Rig Data Collection Results 
