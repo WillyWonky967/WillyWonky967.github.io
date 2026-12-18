@@ -20,7 +20,6 @@ This is a picture of the wiring schematic I created using RapidHarness for the o
 
 When designing the schematic, the first thing that I considered was the location of the main electrical connections throughout the car, such as where the main PCBs were as well as things like the fusebox, hv and lv batteries, global ground point and all the components in the shutdown circuit. I placed the locations of these ciomponents in the wiring diagram to approximately where they are approximately in the car, so as to make the diagram easier to read and follow along. 
 <br>
-
 ---
 
 ## Node Points 
@@ -32,11 +31,10 @@ The locations of the node points were determined by the locations of important e
 <br> 
 
 After placing down and labeling the node points, I measured the lengths between the node points, which were used to calculate the lengths of wire for the electrical connections of the car. The measurements were highly accurate, with several inches given for slack. As a result of this, we had a very clean wiring harness on the car, with images of the finished wiring harness found below. 
-
 ---
 
 ## Images of the Wiring Harness In Construction  
-{% include image-gallery.html images="Website_WiringHarness8.jpg" height="500" %} 
+{% include image-gallery.html images="Website_WiringHarness8.png" height="500" %} 
 This is a image of the wiring harness being constructed on the ground before being attached to the car. When aseembling the harness, we chose to assemble the connections on the ground first using an outline of the node point lengths on the actual car, before mounting the assembled harness in the end. Through this, we were able to work on the wiring harness before the chassis was done being assembled, and this helped us meet our assembly deadline two months in advance. 
 ---
 

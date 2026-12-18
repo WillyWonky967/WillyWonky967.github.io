@@ -17,6 +17,7 @@ This is the 3D view of the HVI PCB.
 --- 
 {% include image-gallery.html images="Website_HVI4.png" height="500" %}
 This is the 2d view of the low voltage side of the HVI PCB, which I rerouted after making my updates to the PCB schematic. 
+---
 
 # Lampcheck Circuit - What is it? 
 In the FSAE EV competition, the lampcheck rule was recently added for the 2027 EV cmpetition which states that the *red and green indicator lights* located on the top of the driver's seat have to turn on for several seconds, before returning to normal operation in order to demonstrate the functionality of the status lights. These status lights are mission critical, as they are indicators of whether or not the vehicle is safe to drive, and thus the lampcheck is a **mission critical** piece of hardware for the vehicle, to ensure safety and to get the car validated during comp. 
@@ -35,3 +36,20 @@ This is an image of the circuit schematic for the override signal timer, control
 This is an image of the circuit schematic for the *555 timer which controls the blinking of the red light,* the *transistors whose logic determines the normal operation of the green and red light,* and the *transistors whose logic determines whether or not the green and red light will be forcibly turned on by the override signal or operate as normal.* 
 ---
 During normal operation, the **transistors in the top left will short the green_gnd connection to ground,** as the fault lines are **active low,** meaning that they are high when there are no faults. This means that whenever there is a 12V signal from the car entering startup, a ground connection will be created for the green light, and it will turn on. However, upon a fault, the **fault states will go low, creating a 12V signal to green_gnd, making the red light blink.** 
+---
+
+## Circuit Validation Using LTSpice 
+In order to make ensure proper functionality of the lampcheck circuit, *I simulated the circuit using LTspice,* applying a steady DC signal of 12V into the lampcheck timer to simulate the car's low voltage system being turned on, and then observing the outputs of the lampcheck timer. Based on the simulation results, *it is clear that the lampcheck timer circuit works as expected, and it works as a one shot timer to trigger the lampcheck once low voltage is turned on.*
+---
+
+{% include image-gallery.html images="Website_HVI5.png" height="500" %}
+This is an image of the SPICE schematic and the directives used to simulate the circuit.
+---
+
+{% include image-gallery.html images="Website_HVI6.png" height="700" %}
+This is the waveform of the lampcheck override timer output, where it acts as a one shot timer that trips only once upon LV activation in the system. 
+---
+
+{% include image-gallery.html images="Website_HVI7.png" height="700" %}
+This is the waveform of the capacitor on the trigger pin of the lampcheck override timer. Becasue the lampcheck override timer is one shot due to the capacitor voltage shorting to ground for a split second, the waveform of the capacitor validates the idea that the capcaitor is shorting to ground, toggling the timer and then never gets pulled to ground again. 
+---

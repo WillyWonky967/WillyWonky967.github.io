@@ -28,7 +28,7 @@ profile_image: ./assets/images/profile-image/William_Headshot_2025_1.JPG
 
 # Link your resume
 # You can place your resume in assets/resume/{resume.pdf or add external link such as pdf saved in google drive 
-resume-url:  /assets/resume/Resume_3-5.pdf
+resume-url:  /assets/resume/Resume_3-7.pdf
 
 # Set up external links - this will show up as small icons next to your name.
 
@@ -36,6 +36,7 @@ external-links:    # input only your own url slug. The icons with missing entrie
   linkedin: www.linkedin.com/in/williambjiao    # https://www.linkedin.com/in/{your url slug} 
   github: https://github.com/WillyWonky967    # https://github.com/{your url slug}     
   discord: simpofsokomoki
+  gmail: wbjiao@ucdavis.edu
   
 
 # Skills Section - Add the list of your Skills by categories/tools. The indentation for each level needs to be precise. 
