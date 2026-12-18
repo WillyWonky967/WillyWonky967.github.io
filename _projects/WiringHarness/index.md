@@ -19,7 +19,6 @@ This is a picture of the wiring schematic I created using RapidHarness for the o
 <br>
 
 When designing the schematic, the first thing that I considered was the location of the main electrical connections throughout the car, such as where the main PCBs were as well as things like the fusebox, hv and lv batteries, global ground point and all the components in the shutdown circuit. I placed the locations of these ciomponents in the wiring diagram to approximately where they are approximately in the car, so as to make the diagram easier to read and follow along. 
-<br>
 ---
 
 ## Node Points 

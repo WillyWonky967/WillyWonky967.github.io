@@ -15,6 +15,7 @@ main-image: /Website_HVI1.png
 {% include image-gallery.html images="Website_HVI1.png" height="500" %}
 This is the 3D view of the HVI PCB. 
 --- 
+
 {% include image-gallery.html images="Website_HVI4.png" height="500" %}
 This is the 2d view of the low voltage side of the HVI PCB, which I rerouted after making my updates to the PCB schematic. 
 ---
@@ -22,6 +23,7 @@ This is the 2d view of the low voltage side of the HVI PCB, which I rerouted aft
 # Lampcheck Circuit - What is it? 
 In the FSAE EV competition, the lampcheck rule was recently added for the 2027 EV cmpetition which states that the *red and green indicator lights* located on the top of the driver's seat have to turn on for several seconds, before returning to normal operation in order to demonstrate the functionality of the status lights. These status lights are mission critical, as they are indicators of whether or not the vehicle is safe to drive, and thus the lampcheck is a **mission critical** piece of hardware for the vehicle, to ensure safety and to get the car validated during comp. 
 ---
+
 ## Lampcheck Circuit in Detail 
 The lampcheck circuit consists of a *timer that enables a signal that overrides the normal function of the red and green light by forcing them to turn on for 2-3 seconds upon vehicle startup,* *timers and transistor logic which control the blinking of the lights,* as well as *transistor logic to select between the override state and the lights' normal function.*
 ---
