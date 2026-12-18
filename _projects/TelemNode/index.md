@@ -43,6 +43,7 @@ Bode plot showcasing a hypothetical low pass anti aliasing filter that has a cut
 - Frequencies within the passband pass through without any or little attenuation.
 - Frequencies within the blue region are attenuated partially before being filtered by the digital filter.
 - Frequencies within the red region are fully attenuated and crushed by the filter, which fully blocks very high frequencies from entering the ADC and corrupting data with aliased values. 
+End of bode plot
 ---
 
 ## Square Wave Filter Design 
